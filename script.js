@@ -17,11 +17,12 @@
     el.style.setProperty("--d", 140 + i * 120 + "ms");
   });
 
-  requestAnimationFrame(function () {
-    requestAnimationFrame(function () {
-      body.classList.add("hero-ready");
-    });
-  });
+  /* Force a layout pass so the hidden state is committed, then reveal.
+     No requestAnimationFrame here: in a background or non-painting tab the
+     callback can be deferred and the hero would stay invisible. */
+  void document.documentElement.offsetWidth;
+  body.classList.add("hero-ready");
+  window.setTimeout(function () { body.classList.add("hero-ready"); }, 400);
 
   /* ---------- sections: fade and slide on scroll ---------- */
 
@@ -49,6 +50,17 @@
   } else {
     revealables.forEach(function (el) { el.classList.add("is-in"); });
   }
+
+  /* Safety net: if the observer never fires for something already on screen,
+     reveal it anyway so content is never left invisible. */
+  window.setTimeout(function () {
+    var viewport = window.innerHeight || 800;
+    revealables.forEach(function (el) {
+      if (el.classList.contains("is-in")) return;
+      var rect = el.getBoundingClientRect();
+      if (rect.top < viewport * 0.92 && rect.bottom > 0) el.classList.add("is-in");
+    });
+  }, 700);
 
   /* ---------- project cards: 3D tilt ---------- */
 
