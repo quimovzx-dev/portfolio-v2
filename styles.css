@@ -724,7 +724,7 @@ body.has-pointer .glow { opacity: 1; }
   transform: translateY(26px);
 }
 
-.js .hero-ready [data-hero],
+.js.hero-ready [data-hero],
 .js [data-reveal].is-in {
   opacity: 1;
   transform: none;
@@ -777,4 +777,4 @@ body.has-pointer .glow { opacity: 1; }
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
-  }
+}
